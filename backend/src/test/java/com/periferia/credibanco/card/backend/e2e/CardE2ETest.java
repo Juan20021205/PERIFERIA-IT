@@ -11,16 +11,21 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.test.context.ActiveProfiles;
 
+import com.periferia.credibanco.card.backend.config.SecurityConfigTestHelper;
 import com.periferia.credibanco.card.backend.dto.card.CardRequestDTO;
 import com.periferia.credibanco.card.backend.dto.card.CardResponseDTO;
 import com.periferia.credibanco.card.backend.dto.card.EnrollRequestDTO;
 import com.periferia.credibanco.card.backend.model.enums.CardType;
 
+@ActiveProfiles("test")
+@Import(SecurityConfigTestHelper.class)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class CardE2ETest {
 

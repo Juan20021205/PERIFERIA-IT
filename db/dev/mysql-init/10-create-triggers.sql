@@ -1,40 +1,3 @@
--- ===============================================
---  CREDIBANCO PROJECT - DATABASE SETUP (DEV)
--- ===============================================
-CREATE DATABASE IF NOT EXISTS credibanco_db_dev
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_general_ci;
-
-CREATE ROLE IF NOT EXISTS 'credibanco_dev_role';
-
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER 
-ON credibanco_db_dev.* TO 'credibanco_dev_role';
-
-CREATE USER IF NOT EXISTS 'credibanco_dev_user'@'localhost'
-IDENTIFIED BY 'credibancoDev123*';
-
-GRANT 'credibanco_dev_role' TO 'credibanco_dev_user'@'localhost';
-SET DEFAULT ROLE 'credibanco_dev_role' TO 'credibanco_dev_user'@'localhost';
-
-FLUSH PRIVILEGES;
-USE credibanco_db_dev;
-
-
--- ===========================================
--- TABLA DE AUDITORÍA
--- ===========================================
-CREATE TABLE IF NOT EXISTS audit_log (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    entity_name VARCHAR(50) NOT NULL,
-    entity_id VARCHAR(50) NOT NULL,
-    operation VARCHAR(10) NOT NULL,
-    user_name VARCHAR(50),
-    old_data JSON,
-    new_data JSON,
-    description VARCHAR(255),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
 -- ===========================================
 -- TRIGGERS PARA CARD
 -- ===========================================
@@ -42,6 +5,7 @@ CREATE TABLE IF NOT EXISTS audit_log (
 DELIMITER //
 
 -- INSERT
+DROP TRIGGER IF EXISTS card_after_insert;
 CREATE TRIGGER card_after_insert
 AFTER INSERT ON card
 FOR EACH ROW
@@ -69,6 +33,7 @@ END;
 //
 
 -- UPDATE
+DROP TRIGGER IF EXISTS card_after_update;
 CREATE TRIGGER card_after_update
 AFTER UPDATE ON card
 FOR EACH ROW
@@ -108,6 +73,7 @@ END;
 //
 
 -- DELETE
+DROP TRIGGER IF EXISTS card_after_delete;
 CREATE TRIGGER card_after_delete
 AFTER DELETE ON card
 FOR EACH ROW
@@ -139,6 +105,7 @@ END;
 -- ===========================================
 
 -- INSERT
+DROP TRIGGER IF EXISTS transaction_after_insert;
 CREATE TRIGGER transaction_after_insert
 AFTER INSERT ON transactions
 FOR EACH ROW
@@ -163,6 +130,7 @@ END;
 //
 
 -- UPDATE
+DROP TRIGGER IF EXISTS transaction_after_update;
 CREATE TRIGGER transaction_after_update
 AFTER UPDATE ON transactions
 FOR EACH ROW
@@ -196,6 +164,7 @@ END;
 //
 
 -- DELETE
+DROP TRIGGER IF EXISTS transaction_after_delete;
 CREATE TRIGGER transaction_after_delete
 AFTER DELETE ON transactions
 FOR EACH ROW
